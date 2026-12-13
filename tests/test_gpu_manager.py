@@ -453,12 +453,36 @@ class TestGpuManager(unittest.TestCase):
         self.assertEqual(cleaned, "obs --startrecording %f")
 
     def test_cli_json_commands(self) -> None:
+        import contextlib
+        import io
+
         self._add_hybrid_gpus("suspended", "D3cold")
-        self.assertEqual(cli_main(["status", "--json"], adapter=self.adapter), 0)
-        self.assertEqual(cli_main(["doctor", "--json"], adapter=self.adapter), 0)
-        self.assertEqual(cli_main(["eco", "--json"], adapter=self.adapter), 0)
-        self.assertEqual(cli_main(["hybrid", "--json"], adapter=self.adapter), 0)
-        self.assertEqual(cli_main(["restore", "--json"], adapter=self.adapter), 0)
+        for args in (
+            ["status", "--json"],
+            ["status", "--waybar"],
+            ["doctor", "--json"],
+            ["eco", "--json"],
+            ["hybrid", "--json"],
+            ["config", "set", "show_temperature_in_bar", "true", "--json"],
+            ["config", "get", "--json"],
+            ["restore", "--json"],
+        ):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli_main(args, adapter=self.adapter)
+            self.assertEqual(rc, 0, msg=f"CLI failed for {args}")
+            parsed = json.loads(buf.getvalue())
+            self.assertIsInstance(parsed, dict)
+
+    def test_desktop_id_path_traversal_is_contained(self) -> None:
+        res = set_app_preference(
+            "../../etc/passwd",
+            "nvidia",
+            home=self.adapter.home,
+            search_dirs=[self.sys_apps],
+        )
+        self.assertFalse(res["ok"])
+        self.assertIn("not found", res["error"].lower())
 
 
 if __name__ == "__main__":

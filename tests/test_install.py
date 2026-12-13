@@ -150,6 +150,22 @@ class TestInstallAndUiSafety(unittest.TestCase):
             r = subprocess.run(["node", "-e", check_js], capture_output=True, text=True, check=False)
             self.assertEqual(r.returncode, 0, msg=r.stderr)
 
+    def test_security_and_release_metadata_invariants(self) -> None:
+        # Ensure manifest version matches Python package version
+        manifest = json.loads((REPO_ROOT / "manifest.json").read_text(encoding="utf-8"))
+        import sys
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        import gpu_manager
+
+        self.assertEqual(manifest["version"], gpu_manager.__version__)
+        self.assertEqual(manifest["id"], gpu_manager.PLUGIN_ID)
+
+        # Ensure zero shell=True invocations anywhere in backend Python code
+        for py_file in (REPO_ROOT / "gpu_manager").glob("*.py"):
+            src = py_file.read_text(encoding="utf-8")
+            self.assertNotIn("shell=True", src, msg=f"Forbidden shell=True in {py_file.name}")
+
 
 if __name__ == "__main__":
     unittest.main()
