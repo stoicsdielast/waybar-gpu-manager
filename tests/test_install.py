@@ -112,7 +112,7 @@ class TestInstallAndUiSafety(unittest.TestCase):
             check=False,
         )
         self.assertEqual(cli_res.returncode, 0)
-        self.assertIn("1.0.0", cli_res.stdout)
+        self.assertIn("0.1.0", cli_res.stdout)
 
         # Uninstall cleanly
         unres = subprocess.run(

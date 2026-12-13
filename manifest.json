@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mohanx13.gpu-manager",
   "name": "Omarchy GPU Manager",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "author": "mohanx13",
   "license": "MIT",
   "description": "Hybrid GPU monitoring, profile switching, Fortnite PRIME launching, and per-app GPU preferences for Omarchy.",

@@ -1,5 +1,33 @@
+# Python bytecode & caches
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials, secrets, and tokens
+.env
+.env.*
+*.pem
+*.key
+*.token
+*credentials*.json
+*secrets*.json
+
+# Machine-specific runtime configs, state, backups, and logs
+*.local.json
+*.bak
+*.orig
+*.log
+backups/
+state.json
+hardware.json
+install-baseline.json
+
+# Temporary files and captured previews
+*.tmp
+*.swp
+*~
 *.png
 .DS_Store
