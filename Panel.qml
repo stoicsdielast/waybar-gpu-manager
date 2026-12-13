@@ -214,11 +214,6 @@ Panel {
                   var parts = []
                   if (svc.dgpu.runtime_label) parts.push(svc.dgpu.runtime_label)
                   if (svc.dgpu.driver_version) parts.push("Driver " + svc.dgpu.driver_version)
-                  if (svc.powerInfo.profile_active) parts.push(Model.titleCase(svc.powerInfo.profile_active))
-                  if (svc.powerInfo.on_ac === true) parts.push(strings.t("power.ac"))
-                  else if (svc.powerInfo.on_ac === false && svc.powerInfo.battery_percent !== null && svc.powerInfo.battery_percent !== undefined) {
-                    parts.push(strings.t("power.battery").arg(Commons.I18n.formatNumber(svc.powerInfo.battery_percent)))
-                  }
                   return parts.join(" \u00B7 ")
                 }
                 iconComponent: Component {
@@ -240,14 +235,30 @@ Panel {
                 }
               }
 
-              // Integrated GPU secondary line
-              PlainText {
+              // Integrated GPU + Power profile / Charger status line (no truncation)
+              RowLayout {
                 width: parent.width
-                text: "iGPU: " + Model.sanitizePlain(svc.igpu.name || "Unknown", 60)
-                  + (svc.igpu.driver ? " (" + Model.sanitizePlain(svc.igpu.driver, 20) + ")" : "")
-                color: root.dimColor
-                font.pixelSize: Style.font.caption
-                elide: Text.ElideRight
+                spacing: Style.space(8)
+                PlainText {
+                  Layout.fillWidth: true
+                  text: "iGPU: " + Model.sanitizePlain(svc.igpu.name || "Unknown", 42)
+                  color: root.dimColor
+                  font.pixelSize: Style.font.caption
+                  elide: Text.ElideRight
+                }
+                PlainText {
+                  text: {
+                    var p = []
+                    if (svc.powerInfo.profile_active) p.push(Model.titleCase(svc.powerInfo.profile_active))
+                    if (svc.powerInfo.on_ac === true) p.push(strings.t("power.ac"))
+                    else if (svc.powerInfo.on_ac === false && svc.powerInfo.battery_percent !== null && svc.powerInfo.battery_percent !== undefined) {
+                      p.push(strings.t("power.battery").arg(Commons.I18n.formatNumber(svc.powerInfo.battery_percent)))
+                    }
+                    return p.join(" \u00B7 ")
+                  }
+                  color: root.dimColor
+                  font.pixelSize: Style.font.caption
+                }
               }
 
               // ---- Navigation Tabs ----
