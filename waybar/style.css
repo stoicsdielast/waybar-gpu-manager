@@ -1,0 +1,30 @@
+/* Theme-aware Waybar styles for Omarchy GPU Manager */
+#custom-omarchy-gpu {
+  padding: 0 8px;
+  margin: 0 2px;
+  color: @foreground;
+  transition: color 160ms ease-out, opacity 160ms ease-out;
+}
+
+#custom-omarchy-gpu.off {
+  opacity: 0.55;
+}
+
+#custom-omarchy-gpu.idle {
+  color: @foreground;
+}
+
+#custom-omarchy-gpu.active,
+#custom-omarchy-gpu.expanded {
+  color: @accent;
+}
+
+#custom-omarchy-gpu.warning,
+#custom-omarchy-gpu.restart {
+  color: #c4a35a;
+}
+
+#custom-omarchy-gpu.error,
+#custom-omarchy-gpu.urgent {
+  color: #a55555;
+}

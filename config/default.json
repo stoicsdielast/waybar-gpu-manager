@@ -1,0 +1,13 @@
+{
+  "software_profile": "hybrid",
+  "show_temperature_in_bar": false,
+  "active_poll_interval_sec": 3,
+  "idle_poll_interval_sec": 12,
+  "auto_gaming_mode": true,
+  "switch_power_profile_on_gaming": true,
+  "restore_power_profile_after_gaming": true,
+  "warn_gaming_on_battery": true,
+  "notify_gpu_verified": true,
+  "preferred_monitor_app": "nvtop",
+  "app_preferences": {}
+}

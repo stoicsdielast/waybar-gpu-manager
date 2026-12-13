@@ -1,0 +1,14 @@
+// Legacy Waybar module snippet for systems running Waybar instead of Omarchy 4 native shell.
+// Add "custom/omarchy-gpu" to your Waybar `modules-right` array and include this definition.
+{
+  "custom/omarchy-gpu": {
+    "exec": "omarchy-gpu-manager status --waybar",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "tooltip": true,
+    "on-click": "omarchy-gpu-manager status && pkill -RTMIN+9 waybar || true",
+    "on-click-right": "xdg-terminal-exec omarchy-gpu-manager doctor",
+    "on-click-middle": "omarchy-gpu-manager monitor"
+  }
+}

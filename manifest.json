@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "mohanx13.gpu-manager",
+  "name": "Omarchy GPU Manager",
+  "version": "1.0.0",
+  "author": "mohanx13",
+  "license": "MIT",
+  "description": "Hybrid GPU monitoring, profile switching, Fortnite PRIME launching, and per-app GPU preferences for Omarchy.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "GPU Manager",
+    "description": "Battery-safe hybrid GPU indicator and interactive control panel with Fortnite NVIDIA PRIME integration.",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showTemperature": false
+    },
+    "schema": [
+      {
+        "key": "showTemperature",
+        "type": "boolean",
+        "label": "Show temperature in bar",
+        "defaultValue": false
+      }
+    ]
+  }
+}

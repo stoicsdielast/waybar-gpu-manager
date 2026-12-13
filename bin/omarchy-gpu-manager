@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Omarchy GPU Manager companion CLI entrypoint."""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+# Resolve package root whether invoked from the git repo or installed plugin dir
+_SELF = Path(__file__).resolve()
+_CANDIDATES = [
+    _SELF.parent.parent,
+    Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "omarchy" / "plugins" / "mohanx13.gpu-manager",
+]
+for _cand in _CANDIDATES:
+    if (_cand / "gpu_manager" / "__init__.py").is_file():
+        if str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+        break
+
+from gpu_manager.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
