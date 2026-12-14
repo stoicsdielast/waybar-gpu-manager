@@ -2,6 +2,8 @@
 
 A native, battery-safe hybrid GPU management plugin and companion CLI for **Omarchy Linux** (AMD/Intel iGPU + NVIDIA dGPU laptops such as the ASUS ROG Flow X13).
 
+![Omarchy GPU Manager overview showing GPU metrics, profiles, and active processes](docs/gpu-manager-overview.png)
+
 ## Features
 
 - **Native Omarchy 4 Bar Widget & Keyboard Panel**: Sits on the right section of the Omarchy bar, follows active themes live, supports multi-monitor scaling, and displays clear state indicators (`GPU OFF`, `GPU IDLE`, `GPU 78%`, `GPU 78% · 72°C`, `GPU ERR`, `GPU RESTART`).
